@@ -1,0 +1,45 @@
+{
+  "compatibilityLevel": "1.0",
+  "sources": [
+    {
+      "name": "ESP32-Sourdough",
+      "type": "CustomEndpoint",
+      "properties": {}
+    }
+  ],
+  "streams": [
+    {
+      "name": "SourdoughStream-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "ESP32-Sourdough"
+        }
+      ]
+    }
+  ],
+  "operators": [],
+  "destinations": [
+    {
+      "name": "SourdoughReadings",
+      "type": "Eventhouse",
+      "inputNodes": [
+        {
+          "name": "SourdoughStream-stream"
+        }
+      ],
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "databaseName": "SourdoughEventhouse",
+        "tableName": "SourdoughReadings",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      }
+    }
+  ]
+}

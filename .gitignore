@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.db*
+*.bin
+*.bak
+backups/
+settings.toml
+endpoint.json
+.env*
+generated/

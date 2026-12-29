@@ -1,0 +1,10 @@
+SourdoughReadings
+| top 10 by observed_at desc
+| project observed_at, received=ingestion_time(), reading_id, sensor_status, co2, temp, hum, dist, base, rise
+
+SourdoughReadings
+| where observed_at > ago(5m) and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'
+| sort by observed_at asc
+| extend gap_seconds=(observed_at-prev(observed_at))/1s
+| summarize events=count(), unique_ids=count_distinct(reading_id), max_gap=max(gap_seconds), last_seen=max(observed_at)
+| extend duplicates=events-unique_ids, age_seconds=(now()-last_seen)/1s

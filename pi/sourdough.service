@@ -1,0 +1,15 @@
+[Unit]
+Description=Sourdough sensor bridge to Fabric
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/state/sourdough
+ExecStart=%h/.local/share/sourdough/.venv/bin/python -E -s -u %h/.local/share/sourdough/forwarder.py
+Restart=on-failure
+RestartSec=10s
+UMask=0077
+NoNewPrivileges=yes
+LimitCORE=0
+
+[Install]
+WantedBy=default.target

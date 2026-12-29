@@ -1,0 +1,1 @@
+.create-merge table SourdoughReadings (observed_at:datetime, device_id:string, batch_id:string, reading_id:string, sensor_status:string, uptime:long, co2:long, temp:real, hum:real, dist:long, rise:long, base:long, vbat:real, usb:bool, host:string, ip:string)

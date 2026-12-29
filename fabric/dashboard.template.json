@@ -1,0 +1,1559 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Copilot",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "10s",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate_V2": "5s",
+    "minRefreshRate_V3": "5s"
+  },
+  "tiles": [
+    {
+      "id": "a733ba99-918b-4d7f-a7ee-d57ffce50a54",
+      "title": "Temperature deviation (σ)",
+      "visualType": "kpi",
+      "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "6270502f-4c4f-4e9d-8f1f-ea3bbe351016"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "ZScore",
+        "kpi__visualType": "number",
+        "kpi__minValue": -5,
+        "kpi__maxValue": 5,
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 1,
+          "showUnitLabel": true,
+          "unit": "σ"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "795a2753-248a-4516-a826-fedabcbd5b2e",
+      "title": "CO₂ deviation (σ)",
+      "visualType": "kpi",
+      "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "width": 6,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "33eb0465-1894-4b5f-8d30-9d88c88c0fdd"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "ZScore",
+        "kpi__visualType": "number",
+        "kpi__minValue": -5,
+        "kpi__maxValue": 5,
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 1,
+          "showUnitLabel": true,
+          "unit": "σ"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2ea8fab9-9198-43d8-8d4a-6976f30f38b7",
+      "title": "Humidity deviation (σ)",
+      "visualType": "kpi",
+      "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
+      "layout": {
+        "x": 12,
+        "y": 0,
+        "width": 6,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "c49a7d10-dbb2-4bb8-b369-2e29b26dc5df"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "ZScore",
+        "kpi__visualType": "number",
+        "kpi__minValue": -5,
+        "kpi__maxValue": 5,
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 1,
+          "showUnitLabel": true,
+          "unit": "σ"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "960c132c-c705-4e08-bedd-5d8e249fc40a",
+      "title": "Rise deviation (σ)",
+      "visualType": "kpi",
+      "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
+      "layout": {
+        "x": 18,
+        "y": 0,
+        "width": 6,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "9de14820-9b54-43e7-b8e8-76d70b21cc38"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "ZScore",
+        "kpi__visualType": "number",
+        "kpi__minValue": -5,
+        "kpi__maxValue": 5,
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 1,
+          "showUnitLabel": true,
+          "unit": "σ"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0b9a506f-f28e-4986-8b8d-995e289b3a1b",
+      "title": "Sourdough Trends",
+      "visualType": "timeseries",
+      "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
+      "layout": {
+        "x": 0,
+        "y": 4,
+        "width": 24,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "66289c09-a3db-4a38-abbe-93d15322b0d6"
+      },
+      "visualOptions": {}
+    },
+    {
+      "id": "1da55019-5bd4-5278-8532-b94cfefe4101",
+      "title": "Current stage · surface trend",
+      "visualType": "table",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 9,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "a5804894-3adc-5bf8-81ba-e7a282c44704"
+      },
+      "visualOptions": {}
+    },
+    {
+      "id": "a9c28a38-38fb-5543-887a-1e8c908d7e94",
+      "title": "Sustained high",
+      "visualType": "kpi",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "width": 5,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "27ddc382-973d-5174-bfc7-67eac207a98a"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "Value",
+        "kpi__visualType": "number",
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 0,
+          "showUnitLabel": true,
+          "unit": "mm"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f70c0ac2-5460-5cd4-b236-a93fad386146",
+      "title": "Drop from high",
+      "visualType": "kpi",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 14,
+        "y": 0,
+        "width": 5,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "d9d1b9fc-9fde-549b-8573-a8f48831856c"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "Value",
+        "kpi__visualType": "number",
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 0,
+          "showUnitLabel": true,
+          "unit": "mm"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c3965b94-e045-52f1-a2df-22ae3d3a859b",
+      "title": "Since confirmed peak",
+      "visualType": "kpi",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 19,
+        "y": 0,
+        "width": 5,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "f341a8a3-b40e-59b2-be7f-fc128ad888d5"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "Value",
+        "kpi__visualType": "number",
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 0,
+          "showUnitLabel": true,
+          "unit": "min"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "533c5a75-4d4d-597e-a7a5-3d99b85f26f6",
+      "title": "Change from startup",
+      "visualType": "kpi",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 0,
+        "y": 4,
+        "width": 5,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "acfe1fb4-8dd1-5088-89cc-055d18034ead"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "Value",
+        "kpi__visualType": "number",
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 0,
+          "showUnitLabel": true,
+          "unit": "mm"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "8e7d70a9-3185-551d-9f5c-3ad8a80a7d07",
+      "title": "CO₂",
+      "visualType": "kpi",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 5,
+        "y": 4,
+        "width": 5,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "bc2cb99f-0f25-5fe9-b702-6ee20f2729b9"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "Value",
+        "kpi__visualType": "number",
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 0,
+          "showUnitLabel": true,
+          "unit": "ppm"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "9498c9f3-a870-528e-9a25-d46760b479f1",
+      "title": "Temperature",
+      "visualType": "kpi",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 10,
+        "y": 4,
+        "width": 5,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "99c0af85-f6e6-567c-9d88-f216d016ef5a"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "Value",
+        "kpi__visualType": "number",
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 1,
+          "showUnitLabel": true,
+          "unit": "°C"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e30f8f60-dc7f-52c5-90e6-74d159a6e2f5",
+      "title": "Humidity",
+      "visualType": "kpi",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 15,
+        "y": 4,
+        "width": 4,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "1c4204b0-3bea-5c4a-b80b-03b285e4cdb1"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "Value",
+        "kpi__visualType": "number",
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 1,
+          "showUnitLabel": true,
+          "unit": "%"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b4dd0fa8-6987-5637-83d2-9a1ba078eb10",
+      "title": "Age at range end",
+      "visualType": "kpi",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 19,
+        "y": 4,
+        "width": 5,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "ffbd8da2-0164-5930-945d-817de0d70b52"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": "Value",
+        "kpi__visualType": "number",
+        "kpi__showMinMaxLabels": false,
+        "kpi__conditionalFormattingEnabled": false,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 0,
+          "showUnitLabel": true,
+          "unit": "s"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "zone1": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              0,
+              0
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": false,
+          "ranges": [
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                0,
+                0
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d6dc5aef-168c-5792-a463-aa0b28ee2aca",
+      "title": "Change from startup (mm) · 1-minute median and sustained session high",
+      "visualType": "timeseries",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 0,
+        "y": 8,
+        "width": 24,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "6763856f-27a5-5ccd-ba91-71aafcaf8796"
+      },
+      "visualOptions": {}
+    },
+    {
+      "id": "e0eb224d-31ee-504f-b566-8e3aff34a9ba",
+      "title": "Surface movement (mm/h) · 15-minute change",
+      "visualType": "timeseries",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 0,
+        "y": 15,
+        "width": 12,
+        "height": 6
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "7f15239c-6280-5885-bd26-acbe58a6037b"
+      },
+      "visualOptions": {}
+    },
+    {
+      "id": "583c12a2-475b-5450-b670-74594c8087e1",
+      "title": "CO₂ (ppm)",
+      "visualType": "timeseries",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 12,
+        "y": 15,
+        "width": 12,
+        "height": 6
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "267ef44c-5ced-5500-926e-34b7fc1cc56c"
+      },
+      "visualOptions": {}
+    },
+    {
+      "id": "4c1d958a-545b-5960-b5fb-7669c7e82b83",
+      "title": "Temperature (°C)",
+      "visualType": "timeseries",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 0,
+        "y": 21,
+        "width": 12,
+        "height": 6
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "9e1bd299-17a8-5b5d-8d21-f65d94e2e73b"
+      },
+      "visualOptions": {}
+    },
+    {
+      "id": "68f79557-5935-5639-be73-861cfafd8d25",
+      "title": "Relative humidity (%)",
+      "visualType": "timeseries",
+      "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
+      "layout": {
+        "x": 12,
+        "y": 21,
+        "width": 12,
+        "height": 6
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "82b18483-9e5d-551a-bc0f-adf2d2c8ed11"
+      },
+      "visualOptions": {}
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "556256af-1a01-4c90-b199-f451ce99ecf3",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "kind": "kusto-trident",
+      "name": "SourdoughEventhouse",
+      "id": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+    }
+  ],
+  "pages": [
+    {
+      "name": "The Baker",
+      "id": "742fcd54-5632-4e99-867e-d623c5035741"
+    },
+    {
+      "name": "The Scientist",
+      "id": "197e5cdf-5dac-4a67-b508-761924db7dea"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Mean=avg(temp), StdDev=stdev(temp), arg_max(observed_at, temp) | project ZScore=iff(StdDev == 0.0, real(null), (todouble(temp) - Mean) / StdDev)",
+      "id": "6270502f-4c4f-4e9d-8f1f-ea3bbe351016",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Mean=avg(co2), StdDev=stdev(co2), arg_max(observed_at, co2) | project ZScore=iff(StdDev == 0.0, real(null), (todouble(co2) - Mean) / StdDev)",
+      "id": "33eb0465-1894-4b5f-8d30-9d88c88c0fdd",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Mean=avg(hum), StdDev=stdev(hum), arg_max(observed_at, hum) | project ZScore=iff(StdDev == 0.0, real(null), (todouble(hum) - Mean) / StdDev)",
+      "id": "c49a7d10-dbb2-4bb8-b369-2e29b26dc5df",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Mean=avg(rise), StdDev=stdev(rise), arg_max(observed_at, rise) | project ZScore=iff(StdDev == 0.0, real(null), (todouble(rise) - Mean) / StdDev)",
+      "id": "9de14820-9b54-43e7-b8e8-76d70b21cc38",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let Temp = SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Value=avg(temp) by Timestamp=bin(observed_at, 1m) | extend Metric=\"Temperature\"; let CO2 = SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Value=avg(co2) by Timestamp=bin(observed_at, 1m) | extend Metric=\"CO₂\"; let Humidity = SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Value=avg(hum) by Timestamp=bin(observed_at, 1m) | extend Metric=\"Humidity\"; let Rise = SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Value=avg(rise) by Timestamp=bin(observed_at, 1m) | extend Metric=\"Rise\"; union Temp, CO2, Humidity, Rise | project Timestamp=datetime_utc_to_local(Timestamp, \"Asia/Jerusalem\"), Metric, Value | sort by Timestamp asc",
+      "id": "66289c09-a3db-4a38-abbe-93d15322b0d6",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let sessionId = toscalar(SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| top 1 by observed_at desc | project batch_id);\nlet samples = SourdoughReadings\n| where isnotempty(sessionId) and batch_id == sessionId and observed_at <= _endTime\n| summarize arg_max(observed_at, *) by reading_id;\nlet minutes = samples\n| where observed_at < bin(_endTime, 1m)\n| summarize Level=percentile(base-dist, 50), Samples=count() by Timestamp=bin(observed_at, 1m)\n| where Samples >= 3\n| sort by Timestamp asc\n| extend Prior=prev(Level), Older=prev(Level, 2), Continuous=Timestamp-prev(Timestamp, 2)==2m\n| extend Smooth=iff(Continuous, Level+Prior+Older-min_of(Level,Prior,Older)-max_of(Level,Prior,Older), long(null));\nlet curve = minutes\n| sort by Timestamp asc\n| scan declare (High:long=long(null), Low:long=long(null), HighAt:datetime=datetime(null), HadRise:bool=false, Confirmed:bool=false) with (\n    step track: true =>\n        High=max_of(track.High, Smooth), Low=case(isnull(Smooth), track.Low, isnull(track.Low), Smooth, min_of(track.Low, Smooth)),\n        HighAt=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), Timestamp, track.HighAt),\n        HadRise=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), isnotnull(track.Low) and Smooth-track.Low >= 3, track.HadRise),\n        Confirmed=case(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), false,\n            track.HadRise and Continuous and max_of(Level,Prior,Older)<=track.High-3, true,\n            track.Confirmed);\n);\nlet lastSample = toscalar(samples | summarize max(observed_at));\ncurve\n| sort by Timestamp asc\n| extend Change=Smooth-prev(Smooth,3), Enough=Timestamp-prev(Timestamp,3)==3m and isnotnull(prev(Smooth,3)) and Continuous\n| top 1 by Timestamp desc\n| summarize arg_max(Timestamp, *)\n| extend Stage=case(isnull(lastSample), 'No data', _endTime-lastSample > 1m, 'Stale data',\n    isnull(Timestamp) or Timestamp < bin(_endTime,1m)-1m or not(Enough), 'Collecting data',\n    Change>=3, 'Rising', Change<=-3, 'Falling', 'Plateau'),\n    DropMm=High-Smooth, SincePeak=iff(Confirmed, tolong((lastSample-HighAt)/1m), long(null))\n| project Stage, ['Session peak']=iff(Confirmed, 'Confirmed', 'Not confirmed')",
+      "id": "a5804894-3adc-5bf8-81ba-e7a282c44704",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let sessionId = toscalar(SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| top 1 by observed_at desc | project batch_id);\nlet samples = SourdoughReadings\n| where isnotempty(sessionId) and batch_id == sessionId and observed_at <= _endTime\n| summarize arg_max(observed_at, *) by reading_id;\nlet minutes = samples\n| where observed_at < bin(_endTime, 1m)\n| summarize Level=percentile(base-dist, 50), Samples=count() by Timestamp=bin(observed_at, 1m)\n| where Samples >= 3\n| sort by Timestamp asc\n| extend Prior=prev(Level), Older=prev(Level, 2), Continuous=Timestamp-prev(Timestamp, 2)==2m\n| extend Smooth=iff(Continuous, Level+Prior+Older-min_of(Level,Prior,Older)-max_of(Level,Prior,Older), long(null));\nlet curve = minutes\n| sort by Timestamp asc\n| scan declare (High:long=long(null), Low:long=long(null), HighAt:datetime=datetime(null), HadRise:bool=false, Confirmed:bool=false) with (\n    step track: true =>\n        High=max_of(track.High, Smooth), Low=case(isnull(Smooth), track.Low, isnull(track.Low), Smooth, min_of(track.Low, Smooth)),\n        HighAt=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), Timestamp, track.HighAt),\n        HadRise=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), isnotnull(track.Low) and Smooth-track.Low >= 3, track.HadRise),\n        Confirmed=case(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), false,\n            track.HadRise and Continuous and max_of(Level,Prior,Older)<=track.High-3, true,\n            track.Confirmed);\n);\nlet lastSample = toscalar(samples | summarize max(observed_at));\ncurve\n| sort by Timestamp asc\n| extend Change=Smooth-prev(Smooth,3), Enough=Timestamp-prev(Timestamp,3)==3m and isnotnull(prev(Smooth,3)) and Continuous\n| top 1 by Timestamp desc\n| summarize arg_max(Timestamp, *)\n| extend Stage=case(isnull(lastSample), 'No data', _endTime-lastSample > 1m, 'Stale data',\n    isnull(Timestamp) or Timestamp < bin(_endTime,1m)-1m or not(Enough), 'Collecting data',\n    Change>=3, 'Rising', Change<=-3, 'Falling', 'Plateau'),\n    DropMm=High-Smooth, SincePeak=iff(Confirmed, tolong((lastSample-HighAt)/1m), long(null))\n| project Value=High",
+      "id": "27ddc382-973d-5174-bfc7-67eac207a98a",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let sessionId = toscalar(SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| top 1 by observed_at desc | project batch_id);\nlet samples = SourdoughReadings\n| where isnotempty(sessionId) and batch_id == sessionId and observed_at <= _endTime\n| summarize arg_max(observed_at, *) by reading_id;\nlet minutes = samples\n| where observed_at < bin(_endTime, 1m)\n| summarize Level=percentile(base-dist, 50), Samples=count() by Timestamp=bin(observed_at, 1m)\n| where Samples >= 3\n| sort by Timestamp asc\n| extend Prior=prev(Level), Older=prev(Level, 2), Continuous=Timestamp-prev(Timestamp, 2)==2m\n| extend Smooth=iff(Continuous, Level+Prior+Older-min_of(Level,Prior,Older)-max_of(Level,Prior,Older), long(null));\nlet curve = minutes\n| sort by Timestamp asc\n| scan declare (High:long=long(null), Low:long=long(null), HighAt:datetime=datetime(null), HadRise:bool=false, Confirmed:bool=false) with (\n    step track: true =>\n        High=max_of(track.High, Smooth), Low=case(isnull(Smooth), track.Low, isnull(track.Low), Smooth, min_of(track.Low, Smooth)),\n        HighAt=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), Timestamp, track.HighAt),\n        HadRise=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), isnotnull(track.Low) and Smooth-track.Low >= 3, track.HadRise),\n        Confirmed=case(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), false,\n            track.HadRise and Continuous and max_of(Level,Prior,Older)<=track.High-3, true,\n            track.Confirmed);\n);\nlet lastSample = toscalar(samples | summarize max(observed_at));\ncurve\n| sort by Timestamp asc\n| extend Change=Smooth-prev(Smooth,3), Enough=Timestamp-prev(Timestamp,3)==3m and isnotnull(prev(Smooth,3)) and Continuous\n| top 1 by Timestamp desc\n| summarize arg_max(Timestamp, *)\n| extend Stage=case(isnull(lastSample), 'No data', _endTime-lastSample > 1m, 'Stale data',\n    isnull(Timestamp) or Timestamp < bin(_endTime,1m)-1m or not(Enough), 'Collecting data',\n    Change>=3, 'Rising', Change<=-3, 'Falling', 'Plateau'),\n    DropMm=High-Smooth, SincePeak=iff(Confirmed, tolong((lastSample-HighAt)/1m), long(null))\n| project Value=DropMm",
+      "id": "d9d1b9fc-9fde-549b-8573-a8f48831856c",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let sessionId = toscalar(SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| top 1 by observed_at desc | project batch_id);\nlet samples = SourdoughReadings\n| where isnotempty(sessionId) and batch_id == sessionId and observed_at <= _endTime\n| summarize arg_max(observed_at, *) by reading_id;\nlet minutes = samples\n| where observed_at < bin(_endTime, 1m)\n| summarize Level=percentile(base-dist, 50), Samples=count() by Timestamp=bin(observed_at, 1m)\n| where Samples >= 3\n| sort by Timestamp asc\n| extend Prior=prev(Level), Older=prev(Level, 2), Continuous=Timestamp-prev(Timestamp, 2)==2m\n| extend Smooth=iff(Continuous, Level+Prior+Older-min_of(Level,Prior,Older)-max_of(Level,Prior,Older), long(null));\nlet curve = minutes\n| sort by Timestamp asc\n| scan declare (High:long=long(null), Low:long=long(null), HighAt:datetime=datetime(null), HadRise:bool=false, Confirmed:bool=false) with (\n    step track: true =>\n        High=max_of(track.High, Smooth), Low=case(isnull(Smooth), track.Low, isnull(track.Low), Smooth, min_of(track.Low, Smooth)),\n        HighAt=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), Timestamp, track.HighAt),\n        HadRise=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), isnotnull(track.Low) and Smooth-track.Low >= 3, track.HadRise),\n        Confirmed=case(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), false,\n            track.HadRise and Continuous and max_of(Level,Prior,Older)<=track.High-3, true,\n            track.Confirmed);\n);\nlet lastSample = toscalar(samples | summarize max(observed_at));\ncurve\n| sort by Timestamp asc\n| extend Change=Smooth-prev(Smooth,3), Enough=Timestamp-prev(Timestamp,3)==3m and isnotnull(prev(Smooth,3)) and Continuous\n| top 1 by Timestamp desc\n| summarize arg_max(Timestamp, *)\n| extend Stage=case(isnull(lastSample), 'No data', _endTime-lastSample > 1m, 'Stale data',\n    isnull(Timestamp) or Timestamp < bin(_endTime,1m)-1m or not(Enough), 'Collecting data',\n    Change>=3, 'Rising', Change<=-3, 'Falling', 'Plateau'),\n    DropMm=High-Smooth, SincePeak=iff(Confirmed, tolong((lastSample-HighAt)/1m), long(null))\n| project Value=SincePeak",
+      "id": "f341a8a3-b40e-59b2-be7f-fc128ad888d5",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| top 1 by observed_at desc | project Value=base-dist",
+      "id": "acfe1fb4-8dd1-5088-89cc-055d18034ead",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| top 1 by observed_at desc | project Value=co2",
+      "id": "bc2cb99f-0f25-5fe9-b702-6ee20f2729b9",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| top 1 by observed_at desc | project Value=temp",
+      "id": "99c0af85-f6e6-567c-9d88-f216d016ef5a",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| top 1 by observed_at desc | project Value=hum",
+      "id": "1c4204b0-3bea-5c4a-b80b-03b285e4cdb1",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| top 1 by observed_at desc | project Value=datetime_diff(\"second\", _endTime, observed_at)",
+      "id": "ffbd8da2-0164-5930-945d-817de0d70b52",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let sessionId = toscalar(SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| top 1 by observed_at desc | project batch_id);\nlet samples = SourdoughReadings\n| where isnotempty(sessionId) and batch_id == sessionId and observed_at <= _endTime\n| summarize arg_max(observed_at, *) by reading_id;\nlet minutes = samples\n| where observed_at < bin(_endTime, 1m)\n| summarize Level=percentile(base-dist, 50), Samples=count() by Timestamp=bin(observed_at, 1m)\n| where Samples >= 3\n| sort by Timestamp asc\n| extend Prior=prev(Level), Older=prev(Level, 2), Continuous=Timestamp-prev(Timestamp, 2)==2m\n| extend Smooth=iff(Continuous, Level+Prior+Older-min_of(Level,Prior,Older)-max_of(Level,Prior,Older), long(null));\nlet curve = minutes\n| sort by Timestamp asc\n| scan declare (High:long=long(null), Low:long=long(null), HighAt:datetime=datetime(null), HadRise:bool=false, Confirmed:bool=false) with (\n    step track: true =>\n        High=max_of(track.High, Smooth), Low=case(isnull(Smooth), track.Low, isnull(track.Low), Smooth, min_of(track.Low, Smooth)),\n        HighAt=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), Timestamp, track.HighAt),\n        HadRise=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), isnotnull(track.Low) and Smooth-track.Low >= 3, track.HadRise),\n        Confirmed=case(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), false,\n            track.HadRise and Continuous and max_of(Level,Prior,Older)<=track.High-3, true,\n            track.Confirmed);\n);\ncurve | where Timestamp >= bin(_startTime,1m) | project Timestamp, Level, High | sort by Timestamp asc",
+      "id": "6763856f-27a5-5ccd-ba91-71aafcaf8796",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| summarize Distance=percentile(dist, 50) by Timestamp=bin(observed_at, 1m)\n| sort by Timestamp asc\n| extend Rate=4.0 * (prev(Distance, 15) - Distance), Span=Timestamp-prev(Timestamp, 15)\n| where Span == 15m\n| project Timestamp, Rate",
+      "id": "7f15239c-6280-5885-bd26-acbe58a6037b",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| summarize Value=avg(co2) by Timestamp=bin(observed_at, 1m) | sort by Timestamp asc",
+      "id": "267ef44c-5ced-5500-926e-34b7fc1cc56c",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| summarize Value=avg(temp) by Timestamp=bin(observed_at, 1m) | sort by Timestamp asc",
+      "id": "9e1bd299-17a8-5b5d-8d21-f65d94e2e73b",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
+      },
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| summarize Value=avg(hum) by Timestamp=bin(observed_at, 1m) | sort by Timestamp asc",
+      "id": "82b18483-9e5d-551a-bc0f-adf2d2c8ed11",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    }
+  ],
+  "embeddedApps": []
+}
