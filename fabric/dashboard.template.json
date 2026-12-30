@@ -404,19 +404,44 @@
     {
       "id": "0b9a506f-f28e-4986-8b8d-995e289b3a1b",
       "title": "Sourdough Trends",
-      "visualType": "timeseries",
+      "visualType": "timechart",
       "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
       "layout": {
         "x": 0,
         "y": 4,
         "width": 24,
-        "height": 7
+        "height": 11
       },
       "queryRef": {
         "kind": "query",
         "queryId": "66289c09-a3db-4a38-abbe-93d15322b0d6"
       },
-      "visualOptions": {}
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "Reading",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumn": "Timestamp",
+        "xAxisScale": "linear",
+        "forceAxisTicks": false,
+        "seriesColumns": [
+          "Metric"
+        ],
+        "yColumns": [
+          "Value"
+        ]
+      }
     },
     {
       "id": "1da55019-5bd4-5278-8532-b94cfefe4101",
@@ -1206,87 +1231,191 @@
     {
       "id": "d6dc5aef-168c-5792-a463-aa0b28ee2aca",
       "title": "Change from startup (mm) · readings and running high",
-      "visualType": "timeseries",
+      "visualType": "timechart",
       "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
       "layout": {
         "x": 0,
         "y": 8,
         "width": 24,
-        "height": 7
+        "height": 11
       },
       "queryRef": {
         "kind": "query",
         "queryId": "6763856f-27a5-5ccd-ba91-71aafcaf8796"
       },
-      "visualOptions": {}
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "Change from startup (mm)",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumn": "Timestamp",
+        "xAxisScale": "linear",
+        "forceAxisTicks": false
+      }
     },
     {
       "id": "e0eb224d-31ee-504f-b566-8e3aff34a9ba",
       "title": "Surface movement (mm/h) · 15-minute change",
-      "visualType": "timeseries",
+      "visualType": "timechart",
       "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
       "layout": {
         "x": 0,
-        "y": 15,
+        "y": 19,
         "width": 12,
-        "height": 6
+        "height": 10
       },
       "queryRef": {
         "kind": "query",
         "queryId": "7f15239c-6280-5885-bd26-acbe58a6037b"
       },
-      "visualOptions": {}
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "Surface movement (mm/h)",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "hideLegend": true,
+        "legendLocation": "bottom",
+        "xColumn": "Timestamp",
+        "xAxisScale": "linear",
+        "forceAxisTicks": false
+      }
     },
     {
       "id": "583c12a2-475b-5450-b670-74594c8087e1",
       "title": "CO₂ (ppm)",
-      "visualType": "timeseries",
+      "visualType": "timechart",
       "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
       "layout": {
         "x": 12,
-        "y": 15,
+        "y": 19,
         "width": 12,
-        "height": 6
+        "height": 10
       },
       "queryRef": {
         "kind": "query",
         "queryId": "267ef44c-5ced-5500-926e-34b7fc1cc56c"
       },
-      "visualOptions": {}
+      "visualOptions": {
+        "yColumns": [
+          "CO₂ (ppm)"
+        ],
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "CO₂ (ppm)",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "hideLegend": true,
+        "legendLocation": "bottom",
+        "xColumn": "Timestamp",
+        "xAxisScale": "linear",
+        "forceAxisTicks": false
+      }
     },
     {
       "id": "4c1d958a-545b-5960-b5fb-7669c7e82b83",
       "title": "Temperature (°C)",
-      "visualType": "timeseries",
+      "visualType": "timechart",
       "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
       "layout": {
         "x": 0,
-        "y": 21,
+        "y": 29,
         "width": 12,
-        "height": 6
+        "height": 10
       },
       "queryRef": {
         "kind": "query",
         "queryId": "9e1bd299-17a8-5b5d-8d21-f65d94e2e73b"
       },
-      "visualOptions": {}
+      "visualOptions": {
+        "yColumns": [
+          "Temperature (°C)"
+        ],
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "Temperature (°C)",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "hideLegend": true,
+        "legendLocation": "bottom",
+        "xColumn": "Timestamp",
+        "xAxisScale": "linear",
+        "forceAxisTicks": false
+      }
     },
     {
       "id": "68f79557-5935-5639-be73-861cfafd8d25",
       "title": "Relative humidity (%)",
-      "visualType": "timeseries",
+      "visualType": "timechart",
       "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
       "layout": {
         "x": 12,
-        "y": 21,
+        "y": 29,
         "width": 12,
-        "height": 6
+        "height": 10
       },
       "queryRef": {
         "kind": "query",
         "queryId": "82b18483-9e5d-551a-bc0f-adf2d2c8ed11"
       },
-      "visualOptions": {}
+      "visualOptions": {
+        "yColumns": [
+          "Relative humidity (%)"
+        ],
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "Relative humidity (%)",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "hideLegend": true,
+        "legendLocation": "bottom",
+        "xColumn": "Timestamp",
+        "xAxisScale": "linear",
+        "forceAxisTicks": false
+      }
     }
   ],
   "baseQueries": [],
@@ -1300,7 +1429,7 @@
       "endVariableName": "_endTime",
       "defaultValue": {
         "kind": "dynamic",
-        "count": 1,
+        "count": 12,
         "unit": "hours"
       },
       "showOnPages": {
@@ -1379,7 +1508,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "let samples = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| summarize arg_max(observed_at, *) by reading_id;\nunion (samples | project observed_at, Metric=\"Temperature\", Value=temp),\n      (samples | project observed_at, Metric=\"CO₂\", Value=todouble(co2)),\n      (samples | project observed_at, Metric=\"Humidity\", Value=hum),\n      (samples | project observed_at, Metric=\"Rise\", Value=todouble(rise))\n| project Timestamp=datetime_utc_to_local(observed_at, \"Asia/Jerusalem\"), Metric, Value\n| sort by Timestamp asc",
+      "text": "let samples = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| summarize arg_max(observed_at, *) by reading_id;\nunion (samples | project observed_at, Metric=\"Temperature (°C)\", Value=temp),\n      (samples | project observed_at, Metric=\"CO₂ (ppm)\", Value=todouble(co2)),\n      (samples | project observed_at, Metric=\"Humidity (%)\", Value=hum),\n      (samples | project observed_at, Metric=\"Rise (mm)\", Value=todouble(rise))\n| project Timestamp=datetime_utc_to_local(observed_at, \"Asia/Jerusalem\"), Metric, Value\n| sort by Timestamp asc",
       "id": "66289c09-a3db-4a38-abbe-93d15322b0d6",
       "usedVariables": [
         "_endTime",
@@ -1523,7 +1652,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, Value=co2 | sort by Timestamp asc",
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, ['CO₂ (ppm)']=co2 | sort by Timestamp asc",
       "id": "267ef44c-5ced-5500-926e-34b7fc1cc56c",
       "usedVariables": [
         "_endTime",
@@ -1535,7 +1664,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, Value=temp | sort by Timestamp asc",
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, ['Temperature (°C)']=temp | sort by Timestamp asc",
       "id": "9e1bd299-17a8-5b5d-8d21-f65d94e2e73b",
       "usedVariables": [
         "_endTime",
@@ -1547,7 +1676,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, Value=hum | sort by Timestamp asc",
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, ['Relative humidity (%)']=hum | sort by Timestamp asc",
       "id": "82b18483-9e5d-551a-bc0f-adf2d2c8ed11",
       "usedVariables": [
         "_endTime",
