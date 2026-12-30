@@ -19,13 +19,20 @@ The table excludes storage, taxes and separate charges. For example, 1 GB of One
 
 For a demo on your own pay-as-you-go capacity, [pause the capacity](https://learn.microsoft.com/fabric/enterprise/pause-resume) when you finish. Turning off the Pi does not stop capacity billing. Pausing interrupts live monitoring for all workspaces on that capacity. Outstanding usage can still be billed, and [storage charges continue](https://learn.microsoft.com/fabric/onelake/onelake-consumption#paused-capacity).
 
+### Measure actual usage
+
+Open the [Fabric Capacity Metrics app](https://learn.microsoft.com/fabric/enterprise/metrics-app) for the capacity that hosts your workspace. On **Compute**, select the time range and filter the item table to your workspace and project items. Expand the operations for `SourdoughStream` and `SourdoughEventhouse`. Include any separate KQL database or dashboard charges only once. Divide total CU seconds by 3,600 for CU-hours or by elapsed seconds for average CUs. Missing rows do not mean zero usage.
+
 ## Eventhouse and Eventstream
+
+Use [direct ingestion](https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/add-destination-kql-database) for new setups. The Pi already sends JSON that matches the table. This route needs no transformations and avoids the Eventstream processor charge. Eventstream and Eventhouse still consume capacity.
 
 1. Create an Eventhouse named `SourdoughEventhouse`. Open its KQL database. Run [schema.kql](schema.kql) in a KQL queryset. Confirm that `SourdoughReadings` has 16 columns.
 2. Create an Eventstream called `SourdoughStream`. Add a custom endpoint source called `ESP32-Sourdough`. Use the default stream, with no transformations. See [eventstream.template.json](eventstream.template.json) for the topology.
-3. Add an Eventhouse destination to the default stream. Select processing before ingestion, your workspace, the KQL database, and the existing `SourdoughReadings` table. Select UTF-8 JSON and match field names exactly. Publish and check the destination status.
+3. Add an Eventhouse destination to the default stream. Select **Direct ingestion**, your workspace and `SourdoughEventhouse`. Name the destination `SourdoughReadings`. Save it, check the connection to the default stream and select **Publish**.
 4. Open the custom endpoint details. Select **Event Hub**, not Kafka. Use the Event Hub name and a send-capable connection string with the least permissions available. Use the hidden prompt in [Pi setup](../pi/README.md). Do not use the Eventhouse query URI as the connection string.
-5. After the Pi test, run the queries in [verify.kql](verify.kql) separately. Check the test ID, UTC times, numeric sensor fields and increasing uptime. With continuous forwarding, expect about six readings per minute. The first snapshot after a detected restart has unknown freshness.
+5. Follow [Pi setup](../pi/README.md) through the one-event test to supply a sample. In Eventstream **Live view**, select **Configure** on the Eventhouse destination. In **Get data**, select the existing `SourdoughReadings` table, name the data connection and select **Next**. Check the JSON preview and match all 16 fields to the table. Finish the wizard and check the destination status. The template alone does not create this data connection.
+6. Send a new test event after configuration. Run the queries in [verify.kql](verify.kql) separately. Check the new test ID, UTC times and numeric sensor fields before enabling continuous forwarding. Then check for increasing uptime and about six readings per minute. The first snapshot after a detected restart has unknown freshness.
 
 ## Dashboard
 

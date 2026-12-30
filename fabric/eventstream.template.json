@@ -30,15 +30,9 @@
         }
       ],
       "properties": {
-        "dataIngestionMode": "ProcessedIngestion",
+        "dataIngestionMode": "DirectIngestion",
         "databaseName": "SourdoughEventhouse",
-        "tableName": "SourdoughReadings",
-        "inputSerialization": {
-          "type": "Json",
-          "properties": {
-            "encoding": "UTF8"
-          }
-        }
+        "tableName": "SourdoughReadings"
       }
     }
   ]
