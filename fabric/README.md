@@ -2,6 +2,23 @@
 
 Use a new workspace or new items on active Fabric capacity. No account IDs, access keys or existing cloud resources are supplied. The templates do not deploy resources by themselves.
 
+## Fabric costs
+
+At one reading every 10 seconds, the Pi sends about 8,640 readings per day. Fabric does not charge a fixed price per reading on a provisioned capacity. Eventstream, Eventhouse and dashboard queries share capacity units (CUs). An existing capacity can absorb the work without a higher base charge if it has room. Check for separate storage, on-demand or overage charges.
+
+These examples use the [Azure retail prices](https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Microsoft%20Fabric%27%20and%20armRegionName%20eq%20%27eastus%27%20and%20priceType%20eq%20%27Consumption%27) for East US on December 30, 2026. The pay-as-you-go rate is USD 0.18 per CU-hour. Multiply the number of provisioned CUs by this rate and the hours the capacity runs, including idle time.
+
+| Dedicated capacity | 1 hour | 8 hours | 24 hours | 30 days (720 hours) |
+|---|---:|---:|---:|---:|
+| F2 (2 CUs) | $0.36 | $2.88 | $8.64 | $259.20 |
+| F4 (4 CUs) | $0.72 | $5.76 | $17.28 | $518.40 |
+
+These are whole-capacity prices in USD, not measured usage or sizing recommendations. Even a low-volume stream can consume capacity continuously. Check [Eventstream consumption](https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/monitor-capacity-consumption) and [Eventhouse uptime](https://learn.microsoft.com/fabric/real-time-intelligence/real-time-intelligence-consumption#eventhouse-uptime) in the Fabric Capacity Metrics app before you [choose a capacity](https://learn.microsoft.com/fabric/enterprise/plan-capacity). Do not add these CU costs again if the provisioned capacity covers them.
+
+The table excludes storage, taxes and separate charges. For example, 1 GB of OneLake hot storage for a month costs USD 0.026 at the same regional rate. Actual storage depends on retention and storage type. Check [Fabric pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/) for your region and agreement.
+
+For a demo on your own pay-as-you-go capacity, [pause the capacity](https://learn.microsoft.com/fabric/enterprise/pause-resume) when you finish. Turning off the Pi does not stop capacity billing. Pausing interrupts live monitoring for all workspaces on that capacity. Outstanding usage can still be billed, and [storage charges continue](https://learn.microsoft.com/fabric/onelake/onelake-consumption#paused-capacity).
+
 ## Eventhouse and Eventstream
 
 1. Create an Eventhouse named `SourdoughEventhouse`. Open its KQL database. Run [schema.kql](schema.kql) in a KQL queryset. Confirm that `SourdoughReadings` has 16 columns.

@@ -50,6 +50,12 @@ If the VL53L4CX has a spare Qwiic socket and the SCD41 has a matching socket, us
 - A trusted local network with 2.4 GHz Wi-Fi for the ESP32. The Pi needs access to the ESP32 on TCP 8080 and outbound HTTPS/WebSocket access on TCP 443.
 - A Fabric workspace with active capacity and permission to create an Eventhouse, Eventstream and Real-Time Dashboard. Capacity usage can incur charges.
 
+## What does Fabric cost?
+
+If you have access to an active Fabric capacity with enough spare capacity, you can use it without buying a separate one. For a short demo, check whether you qualify for a [free Fabric trial](https://learn.microsoft.com/fabric/fundamentals/fabric-trial).
+
+For comparison, a dedicated pay-as-you-go F4 in East US costs **USD 0.72 per hour**, or **USD 5.76 for 8 hours** and **USD 518.40 for 30 days** of continuous operation, before storage and taxes. This is an example, not a required size or a measured bill. See [Fabric costs](fabric/README.md#fabric-costs) for assumptions and regional pricing.
+
 ## Build in this order
 
 1. [Install the ESP32 firmware](firmware/README.md). Verify the JSON and both counters before you configure Fabric.
