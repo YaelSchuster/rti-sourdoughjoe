@@ -54,6 +54,12 @@ Both pages plot individual readings at their recorded times, normally about 10 s
 
 The device sends its local IP and hostname to Fabric. Restrict workspace access and choose an appropriate retention period. No notifications are enabled by these files.
 
-## Activator follow-up
+## Teams height alert
 
-No Activator item or rule is included. After a real starter run, choose the event source, measurement, sustained threshold, freshness limit, reset condition and notification channel. Verify one alert per feeding with synthetic examples, including a transient spike, a decline, missing samples and a reconnect. Keep the recipient and live workspace settings outside Git. Update this guide and the project setup notes together when the rule is verified.
+1. Run [height-peak.kql](height-peak.kql) in a KQL queryset connected to your database. Change `device_id` if necessary. No rows means no new alert.
+2. Set an Activator alert when the query returns a row. Use a five-minute frequency to match the query window.
+3. Select Teams, enter your own recipient in Fabric, and set the message to `SourdoughJoe is ready for action!`. Start the rule.
+
+The experimental rule uses one-minute medians of `base - dist` with at least three distinct verified readings per minute. It tracks the highest level held for three consecutive minutes, at least 5 mm above baseline. Three consecutive minute medians at least 3 mm below that high confirm a fall. A missing minute resets peak tracking. The latest reading must be no more than 90 seconds old.
+
+Only the first confirmation in a sensor session qualifies, in one five-minute window with a 30-second delay. Missed polls can miss alerts. A device restart can start a new session without a feeding. Check the thresholds against your jar. The rule does not change the raw dashboard trends.

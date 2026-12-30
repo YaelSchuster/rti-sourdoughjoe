@@ -1,0 +1,20 @@
+let cutoff = bin(now() - 30s, 5m);
+let readings = SourdoughReadings
+| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'
+| where observed_at <= now();
+let sessionId = toscalar(readings | top 1 by observed_at desc | where observed_at >= ago(90s) | project batch_id);
+readings
+| where batch_id == sessionId and observed_at < cutoff
+| where sensor_status == 'range_checked_both_counters_advanced' and base > 0 and dist > 0
+| summarize arg_max(observed_at, base, dist) by reading_id
+| summarize Level=percentile(base-dist, 50), Samples=count() by Stamp=bin(observed_at, 1m)
+| where Samples >= 3
+| sort by Stamp asc
+| extend Consecutive=Stamp-prev(Stamp, 2)==2m, FloorMm=min_of(Level,prev(Level),prev(Level,2)), CeilingMm=max_of(Level,prev(Level),prev(Level,2))
+| scan declare (PeakMm:long=0) with (
+    step track: true => PeakMm=iff(Consecutive, max_of(track.PeakMm,FloorMm), long(0));
+)
+| where Consecutive and PeakMm >= 5 and CeilingMm <= PeakMm-3
+| top 1 by Stamp asc
+| project ConfirmedAt=Stamp+1m, PeakMm, HeightMm=Level
+| where ConfirmedAt > cutoff-5m and ConfirmedAt <= cutoff

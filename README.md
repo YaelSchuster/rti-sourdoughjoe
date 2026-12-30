@@ -63,9 +63,9 @@ For comparison, a dedicated pay-as-you-go F4 in East US costs **USD 0.72 per hou
 3. [Set up the Pi](pi/README.md). Test one event, then enable automatic startup.
 4. [Import the dashboard and verify the stream](fabric/README.md#dashboard). Check that readings continue after a Pi reboot without logging in. Then turn off the laptop and check for gaps from another device.
 
-## Planned: Fabric Activator
+## Optional: Fabric Activator
 
-Activator is not configured. The dashboard does not send alerts. Wait for a real starter run with a fixed mount and a recorded feeding time before choosing a threshold. Compare the rise, peak and fall with direct observations. A sensor restart is not a new feeding. Test missing data, retries and restarts before enabling one notification per batch. See the [Fabric guide](fabric/README.md).
+Use the [Fabric guide](fabric/README.md#teams-height-alert) to set up a Teams alert when the starter falls after a sustained rise. Importing the dashboard does not create the rule.
 
 ## What was tested
 
