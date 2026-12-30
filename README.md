@@ -65,7 +65,7 @@ For comparison, a dedicated pay-as-you-go F4 in East US costs **USD 0.72 per hou
 
 ## Optional: Fabric Activator
 
-Use the [Fabric guide](fabric/README.md#teams-height-alert) to set up a Teams alert when the starter falls after a sustained rise. Importing the dashboard does not create the rule.
+The [Activator item template](fabric/activator.template.json) includes the Eventhouse source, event, height rule and Teams action. Follow the [Fabric guide](fabric/README.md#teams-height-alert) to create it separately from the dashboard.
 
 ## What was tested
 

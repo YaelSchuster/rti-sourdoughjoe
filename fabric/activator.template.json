@@ -1,0 +1,95 @@
+[
+  {
+    "uniqueIdentifier": "$id:event",
+    "type": "timeSeriesView-v1",
+    "payload": {
+      "name": "SourdoughJoe - height falling after peak event",
+      "parentContainer": {"targetUniqueIdentifier": "$id:container"},
+      "definition": {
+        "type": "Event",
+        "instance": {
+          "templateId": "SourceEvent",
+          "templateVersion": "1.2.2",
+          "steps": [{
+            "name": "SourceEventStep",
+            "id": "$id:sourceStep",
+            "rows": [{
+              "name": "SourceSelector",
+              "kind": "SourceReference",
+              "arguments": [{"name": "entityId", "type": "string", "value": "$id:source"}]
+            }]
+          }]
+        }
+      }
+    }
+  },
+  {
+    "uniqueIdentifier": "$id:rule",
+    "type": "timeSeriesView-v1",
+    "payload": {
+      "name": "SourdoughJoe - height falling after peak rule",
+      "description": "Notify the selected Teams recipient after a sustained height decline.",
+      "parentContainer": {"targetUniqueIdentifier": "$id:container"},
+      "definition": {
+        "type": "Rule",
+        "settings": {"shouldRun": false, "shouldApplyRuleOnUpdate": false},
+        "instance": {
+          "templateId": "EventTrigger",
+          "templateVersion": "1.2.2",
+          "steps": [
+            {
+              "name": "FieldsDefaultsStep",
+              "id": "$id:fields",
+              "rows": [{
+                "name": "EventSelector",
+                "kind": "Event",
+                "arguments": [{
+                  "kind": "EventReference", "type": "complex", "name": "event",
+                  "arguments": [{"name": "entityId", "type": "string", "value": "$id:event"}]
+                }]
+              }]
+            },
+            {
+              "name": "EventDetectStep",
+              "id": "$id:detect",
+              "rows": [{"name": "OnEveryValue", "kind": "OnEveryValue", "arguments": []}]
+            },
+            {
+              "name": "ActStep",
+              "id": "$id:action",
+              "rows": [{
+                "name": "TeamsBinding",
+                "kind": "TeamsMessage",
+                "arguments": [
+                  {"name": "messageLocale", "type": "string", "value": ""},
+                  {"name": "recipients", "type": "array", "values": [{"type": "string", "value": "$recipient"}]},
+                  {"name": "headline", "type": "array", "values": [{"type": "string", "value": "Starter height alert"}]},
+                  {"name": "optionalMessage", "type": "array", "values": [{"type": "string", "value": "SourdoughJoe is ready for action!"}]},
+                  {"name": "additionalInformation", "type": "array", "values": []}
+                ]
+              }]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "uniqueIdentifier": "$id:container",
+    "type": "container-v1",
+    "payload": {"name": "SourdoughJoe - height falling after peak", "type": "unconstrained"}
+  },
+  {
+    "uniqueIdentifier": "$id:source",
+    "type": "kqlSource-v1",
+    "payload": {
+      "name": "SourdoughJoe - height falling after peak source",
+      "runSettings": {"isStopped": true, "executionIntervalInSeconds": 300},
+      "query": {"queryString": "$query"},
+      "eventhouseItem": {"databaseName": "$database", "clusterHostName": "$host"},
+      "queryParameters": [],
+      "metadata": {"workspaceId": "$workspace", "measureName": "", "querySetId": "", "queryId": ""},
+      "parentContainer": {"targetUniqueIdentifier": "$id:container"}
+    }
+  }
+]

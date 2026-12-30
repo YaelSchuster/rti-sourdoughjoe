@@ -56,6 +56,26 @@ The device sends its local IP and hostname to Fabric. Restrict workspace access 
 
 ## Teams height alert
 
+Choose **one** setup method. Do not create a second rule if you already have one.
+
+### Create the Activator item
+
+The [Activator template](activator.template.json) uses [height-peak.kql](height-peak.kql) as its query. Set `device_id` in the query to match your monitor before rendering. Use the workspace that contains your Eventhouse. The following PowerShell example uses Python and Azure CLI from the repository root. Replace the example values and sign in to the correct tenant with `az login`.
+
+```powershell
+$workspace = 'WORKSPACE_UUID'
+$recipient = Read-Host 'Teams recipient email'
+python fabric/render.py --workspace $workspace --database KQL_DATABASE_UUID --query-uri https://HOST --name SourdoughEventhouse --teams-recipient $recipient
+if ($LASTEXITCODE -ne 0) { throw 'Render failed' }
+az rest --method post --resource https://api.fabric.microsoft.com --url "https://api.fabric.microsoft.com/v1/workspaces/$workspace/items" --headers 'Content-Type=application/json' --body '@fabric/generated/activator.create.json'
+```
+
+The renderer is offline. It regenerates the dashboard and stream files and adds a [Create Item](https://learn.microsoft.com/rest/api/fabric/core/items/create-item) request of type `Reflex`. The POST creates only the Activator. Keep `generated/` private: the Base64 payload contains the recipient and connection details. Omitting `--teams-recipient` does not remove a previous request.
+
+Check the workspace for the new item before retrying a pending request. The source and rule are set to stopped. Verify the database, five-minute interval and Teams recipient in Fabric. Start the source and rule, then confirm actual receipt in Teams. Live Feed alone does not prove delivery. The generated definition was checked offline against an export, not deployed as a new item.
+
+### Manual alternative
+
 1. Run [height-peak.kql](height-peak.kql) in a KQL queryset connected to your database. Change `device_id` if necessary. No rows means no new alert.
 2. Set an Activator alert when the query returns a row. Use a five-minute frequency to match the query window.
 3. Select Teams, enter your own recipient in Fabric, and set the message to `SourdoughJoe is ready for action!`. Start the rule.
