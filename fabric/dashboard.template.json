@@ -11,7 +11,7 @@
   "tiles": [
     {
       "id": "a733ba99-918b-4d7f-a7ee-d57ffce50a54",
-      "title": "Temperature deviation (σ)",
+      "title": "Temperature vs. baseline",
       "visualType": "kpi",
       "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
       "layout": {
@@ -25,17 +25,15 @@
         "queryId": "6270502f-4c4f-4e9d-8f1f-ea3bbe351016"
       },
       "visualOptions": {
-        "kpi__valueColumn": "ZScore",
+        "kpi__valueColumn": "Value",
         "kpi__visualType": "number",
-        "kpi__minValue": -5,
-        "kpi__maxValue": 5,
         "kpi__showMinMaxLabels": false,
         "kpi__conditionalFormattingEnabled": false,
         "kpi__valueFormat": {
           "format": "automatic",
           "maxDecimalPlaces": 1,
           "showUnitLabel": true,
-          "unit": "σ"
+          "unit": "°C"
         },
         "kpi__referenceLines": {
           "showLabels": false,
@@ -109,7 +107,7 @@
     },
     {
       "id": "795a2753-248a-4516-a826-fedabcbd5b2e",
-      "title": "CO₂ deviation (σ)",
+      "title": "CO₂ vs. baseline",
       "visualType": "kpi",
       "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
       "layout": {
@@ -123,17 +121,15 @@
         "queryId": "33eb0465-1894-4b5f-8d30-9d88c88c0fdd"
       },
       "visualOptions": {
-        "kpi__valueColumn": "ZScore",
+        "kpi__valueColumn": "Value",
         "kpi__visualType": "number",
-        "kpi__minValue": -5,
-        "kpi__maxValue": 5,
         "kpi__showMinMaxLabels": false,
         "kpi__conditionalFormattingEnabled": false,
         "kpi__valueFormat": {
           "format": "automatic",
-          "maxDecimalPlaces": 1,
+          "maxDecimalPlaces": 0,
           "showUnitLabel": true,
-          "unit": "σ"
+          "unit": "ppm"
         },
         "kpi__referenceLines": {
           "showLabels": false,
@@ -207,7 +203,7 @@
     },
     {
       "id": "2ea8fab9-9198-43d8-8d4a-6976f30f38b7",
-      "title": "Humidity deviation (σ)",
+      "title": "Humidity vs. baseline",
       "visualType": "kpi",
       "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
       "layout": {
@@ -221,17 +217,15 @@
         "queryId": "c49a7d10-dbb2-4bb8-b369-2e29b26dc5df"
       },
       "visualOptions": {
-        "kpi__valueColumn": "ZScore",
+        "kpi__valueColumn": "Value",
         "kpi__visualType": "number",
-        "kpi__minValue": -5,
-        "kpi__maxValue": 5,
         "kpi__showMinMaxLabels": false,
         "kpi__conditionalFormattingEnabled": false,
         "kpi__valueFormat": {
           "format": "automatic",
           "maxDecimalPlaces": 1,
           "showUnitLabel": true,
-          "unit": "σ"
+          "unit": "pp"
         },
         "kpi__referenceLines": {
           "showLabels": false,
@@ -305,7 +299,7 @@
     },
     {
       "id": "960c132c-c705-4e08-bedd-5d8e249fc40a",
-      "title": "Rise deviation (σ)",
+      "title": "Height vs. baseline",
       "visualType": "kpi",
       "pageId": "197e5cdf-5dac-4a67-b508-761924db7dea",
       "layout": {
@@ -319,17 +313,15 @@
         "queryId": "9de14820-9b54-43e7-b8e8-76d70b21cc38"
       },
       "visualOptions": {
-        "kpi__valueColumn": "ZScore",
+        "kpi__valueColumn": "Value",
         "kpi__visualType": "number",
-        "kpi__minValue": -5,
-        "kpi__maxValue": 5,
         "kpi__showMinMaxLabels": false,
         "kpi__conditionalFormattingEnabled": false,
         "kpi__valueFormat": {
           "format": "automatic",
-          "maxDecimalPlaces": 1,
+          "maxDecimalPlaces": 0,
           "showUnitLabel": true,
-          "unit": "σ"
+          "unit": "mm"
         },
         "kpi__referenceLines": {
           "showLabels": false,
@@ -1460,7 +1452,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Mean=avg(temp), StdDev=stdev(temp), arg_max(observed_at, temp) | project ZScore=iff(StdDev == 0.0, real(null), (todouble(temp) - Mean) / StdDev)",
+      "text": "let readings = SourdoughReadings\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| where observed_at <= _endTime;\nlet current = readings | where observed_at >= _startTime | top 1 by observed_at desc;\nlet sessionId = toscalar(current | project batch_id);\nlet initial = toscalar(readings | where batch_id == sessionId\n| where sensor_status == 'range_checked_both_counters_advanced' and isnotnull(temp)\n| top 1 by uptime asc | project temp);\ncurrent | where sensor_status == 'range_checked_both_counters_advanced'\n| project Value=round(temp - initial, 1)",
       "id": "6270502f-4c4f-4e9d-8f1f-ea3bbe351016",
       "usedVariables": [
         "_endTime",
@@ -1472,7 +1464,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Mean=avg(co2), StdDev=stdev(co2), arg_max(observed_at, co2) | project ZScore=iff(StdDev == 0.0, real(null), (todouble(co2) - Mean) / StdDev)",
+      "text": "let readings = SourdoughReadings\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| where observed_at <= _endTime;\nlet current = readings | where observed_at >= _startTime | top 1 by observed_at desc;\nlet sessionId = toscalar(current | project batch_id);\nlet initial = toscalar(readings | where batch_id == sessionId\n| where sensor_status == 'range_checked_both_counters_advanced' and isnotnull(co2)\n| top 1 by uptime asc | project co2);\ncurrent | where sensor_status == 'range_checked_both_counters_advanced'\n| project Value=round(co2 - initial, 0)",
       "id": "33eb0465-1894-4b5f-8d30-9d88c88c0fdd",
       "usedVariables": [
         "_endTime",
@@ -1484,7 +1476,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Mean=avg(hum), StdDev=stdev(hum), arg_max(observed_at, hum) | project ZScore=iff(StdDev == 0.0, real(null), (todouble(hum) - Mean) / StdDev)",
+      "text": "let readings = SourdoughReadings\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| where observed_at <= _endTime;\nlet current = readings | where observed_at >= _startTime | top 1 by observed_at desc;\nlet sessionId = toscalar(current | project batch_id);\nlet initial = toscalar(readings | where batch_id == sessionId\n| where sensor_status == 'range_checked_both_counters_advanced' and isnotnull(hum)\n| top 1 by uptime asc | project hum);\ncurrent | where sensor_status == 'range_checked_both_counters_advanced'\n| project Value=round(hum - initial, 1)",
       "id": "c49a7d10-dbb2-4bb8-b369-2e29b26dc5df",
       "usedVariables": [
         "_endTime",
@@ -1496,7 +1488,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Mean=avg(rise), StdDev=stdev(rise), arg_max(observed_at, rise) | project ZScore=iff(StdDev == 0.0, real(null), (todouble(rise) - Mean) / StdDev)",
+      "text": "let readings = SourdoughReadings\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| where observed_at <= _endTime;\nlet current = readings | where observed_at >= _startTime | top 1 by observed_at desc;\ncurrent | project Value=base-dist",
       "id": "9de14820-9b54-43e7-b8e8-76d70b21cc38",
       "usedVariables": [
         "_endTime",
