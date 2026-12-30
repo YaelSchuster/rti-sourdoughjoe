@@ -402,7 +402,7 @@
         "x": 0,
         "y": 4,
         "width": 24,
-        "height": 11
+        "height": 20
       },
       "queryRef": {
         "kind": "query",
@@ -420,7 +420,7 @@
             "horizontalLines": []
           },
           "additional": [],
-          "showMultiplePanels": false
+          "showMultiplePanels": true
         },
         "hideLegend": false,
         "legendLocation": "bottom",
