@@ -22,7 +22,10 @@ The renderer writes `generated/RealTimeDashboard.json` and `generated/eventstrea
 
 Create a blank Real-Time Dashboard. Use the dashboard JSON import or replace-from-file action with the generated dashboard file. Verify the data source under **Manage data sources** and select your KQL database if prompted. Save the dashboard. Select a time range that includes live Pi readings and enable refresh. If your UI does not support import, create tiles from each `queries[].text` entry in the template, matched to `tiles[].queryRef.queryId`. Use the built-in `_startTime` and `_endTime` parameters.
 
-- **The Baker** uses the latest Pi session in the selected interval. Signed change is `base - dist` (mm). The chart shows one-minute medians. The session high uses a rolling median of three consecutive minute medians, with at least three readings per minute. The session high can predate the visible chart. The experimental peak rule requires a prior rise and three consecutive minute medians at least 3 mm below the high. The 15-minute rate needs uninterrupted minute bins. A session is not a feeding record.
+Both pages plot individual readings at their recorded times, normally about 10 seconds apart. The measurement trends do not use one-minute averages.
+
+- **The Baker** uses the latest Pi session in the selected interval. The chart shows signed change (`base - dist` in mm) and its running high within the visible interval. A session is not a feeding record.
+- **Sustained high** uses a rolling median of three consecutive minute medians, with at least three readings per minute. It can predate the visible chart and differ from the raw running high. The experimental peak rule requires a prior rise and three consecutive minute medians at least 3 mm below the sustained high. The separate 15-minute rate uses minute medians.
 - **The Scientist** compares individual readings to their mean and standard deviation over the selected range. A constant series has no defined z-score. The combined chart uses different measurement units. Compare individual trends, not their magnitudes.
 
 The device sends its local IP and hostname to Fabric. Restrict workspace access and choose an appropriate retention period. No notifications are enabled by these files.

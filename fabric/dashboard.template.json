@@ -1205,7 +1205,7 @@
     },
     {
       "id": "d6dc5aef-168c-5792-a463-aa0b28ee2aca",
-      "title": "Change from startup (mm) · 1-minute median and sustained session high",
+      "title": "Change from startup (mm) · readings and running high",
       "visualType": "timeseries",
       "pageId": "742fcd54-5632-4e99-867e-d623c5035741",
       "layout": {
@@ -1379,7 +1379,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "let Temp = SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Value=avg(temp) by Timestamp=bin(observed_at, 1m) | extend Metric=\"Temperature\"; let CO2 = SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Value=avg(co2) by Timestamp=bin(observed_at, 1m) | extend Metric=\"CO₂\"; let Humidity = SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Value=avg(hum) by Timestamp=bin(observed_at, 1m) | extend Metric=\"Humidity\"; let Rise = SourdoughReadings | where observed_at between (_startTime .. _endTime) | summarize Value=avg(rise) by Timestamp=bin(observed_at, 1m) | extend Metric=\"Rise\"; union Temp, CO2, Humidity, Rise | project Timestamp=datetime_utc_to_local(Timestamp, \"Asia/Jerusalem\"), Metric, Value | sort by Timestamp asc",
+      "text": "let samples = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| summarize arg_max(observed_at, *) by reading_id;\nunion (samples | project observed_at, Metric=\"Temperature\", Value=temp),\n      (samples | project observed_at, Metric=\"CO₂\", Value=todouble(co2)),\n      (samples | project observed_at, Metric=\"Humidity\", Value=hum),\n      (samples | project observed_at, Metric=\"Rise\", Value=todouble(rise))\n| project Timestamp=datetime_utc_to_local(observed_at, \"Asia/Jerusalem\"), Metric, Value\n| sort by Timestamp asc",
       "id": "66289c09-a3db-4a38-abbe-93d15322b0d6",
       "usedVariables": [
         "_endTime",
@@ -1499,7 +1499,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "let sessionId = toscalar(SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-'\n| top 1 by observed_at desc | project batch_id);\nlet samples = SourdoughReadings\n| where isnotempty(sessionId) and batch_id == sessionId and observed_at <= _endTime\n| summarize arg_max(observed_at, *) by reading_id;\nlet minutes = samples\n| where observed_at < bin(_endTime, 1m)\n| summarize Level=percentile(base-dist, 50), Samples=count() by Timestamp=bin(observed_at, 1m)\n| where Samples >= 3\n| sort by Timestamp asc\n| extend Prior=prev(Level), Older=prev(Level, 2), Continuous=Timestamp-prev(Timestamp, 2)==2m\n| extend Smooth=iff(Continuous, Level+Prior+Older-min_of(Level,Prior,Older)-max_of(Level,Prior,Older), long(null));\nlet curve = minutes\n| sort by Timestamp asc\n| scan declare (High:long=long(null), Low:long=long(null), HighAt:datetime=datetime(null), HadRise:bool=false, Confirmed:bool=false) with (\n    step track: true =>\n        High=max_of(track.High, Smooth), Low=case(isnull(Smooth), track.Low, isnull(track.Low), Smooth, min_of(track.Low, Smooth)),\n        HighAt=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), Timestamp, track.HighAt),\n        HadRise=iff(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), isnotnull(track.Low) and Smooth-track.Low >= 3, track.HadRise),\n        Confirmed=case(isnotnull(Smooth) and (isnull(track.High) or Smooth>=track.High), false,\n            track.HadRise and Continuous and max_of(Level,Prior,Older)<=track.High-3, true,\n            track.Confirmed);\n);\ncurve | where Timestamp >= bin(_startTime,1m) | project Timestamp, Level, High | sort by Timestamp asc",
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, Level=base-dist\n| sort by Timestamp asc\n| scan declare (High:long=long(null)) with (step track: true => High=max_of(track.High, Level);)\n| project Timestamp, Level, High",
       "id": "6763856f-27a5-5ccd-ba91-71aafcaf8796",
       "usedVariables": [
         "_endTime",
@@ -1523,7 +1523,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| summarize Value=avg(co2) by Timestamp=bin(observed_at, 1m) | sort by Timestamp asc",
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, Value=co2 | sort by Timestamp asc",
       "id": "267ef44c-5ced-5500-926e-34b7fc1cc56c",
       "usedVariables": [
         "_endTime",
@@ -1535,7 +1535,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| summarize Value=avg(temp) by Timestamp=bin(observed_at, 1m) | sort by Timestamp asc",
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, Value=temp | sort by Timestamp asc",
       "id": "9e1bd299-17a8-5b5d-8d21-f65d94e2e73b",
       "usedVariables": [
         "_endTime",
@@ -1547,7 +1547,7 @@
         "kind": "inline",
         "dataSourceId": "c41f6555-ab5e-442e-9ac9-7054a5b82ffd"
       },
-      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| summarize Value=avg(hum) by Timestamp=bin(observed_at, 1m) | sort by Timestamp asc",
+      "text": "let readings = SourdoughReadings\n| where observed_at between (_startTime .. _endTime)\n| where device_id == 'sourdough' and batch_id startswith 'pi-' and batch_id !startswith 'pi-test-';\nlet sessionId = toscalar(readings | top 1 by observed_at desc | project batch_id);\nreadings | where batch_id == sessionId\n| summarize arg_max(observed_at, *) by reading_id\n| project Timestamp=observed_at, Value=hum | sort by Timestamp asc",
       "id": "82b18483-9e5d-551a-bc0f-adf2d2c8ed11",
       "usedVariables": [
         "_endTime",

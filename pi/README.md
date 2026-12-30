@@ -4,10 +4,11 @@ Use a Linux Raspberry Pi with Python 3.10 or later, SQLite, TLS, systemd user se
 
 | Model | Suggested setup | Evidence |
 |---|---|---|
-| Original Model B Rev 2 | Compatible 32-bit Raspberry Pi OS Lite, Ethernet or supported USB Wi-Fi | Original bridge tested on ARMv6 |
-| Pi 1, Zero or Zero W | Compatible ARMv6 32-bit image; check network adapter | Not hardware tested |
-| Pi 2 | Compatible 32-bit Lite image and Ethernet or USB Wi-Fi | Not hardware tested |
 | Zero 2 W, Pi 3, 4 or 5 | Select a supported Lite image for the exact board in Imager; 64-bit where supported | Not hardware tested |
+| Pi 2 | Compatible 32-bit Lite image and Ethernet or USB Wi-Fi | Not hardware tested |
+| Pi 1, Zero or Zero W | Compatible ARMv6 32-bit image; check network adapter | Not hardware tested |
+
+See the [cable checklist](../README.md#cable-checklist) for power and network connections. The original bridge ran on a Model B Rev 2 (ARMv6). That model is not required.
 
 In Raspberry Pi Imager, select your board and OS. Set a username, hostname, network, country and SSH authentication. Prefer an SSH key. Boot the Pi and use `ssh USER@PI_ADDRESS` with your own values. Verify the host key. Run the following as your regular Pi user, not root.
 
