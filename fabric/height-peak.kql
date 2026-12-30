@@ -10,11 +10,18 @@ readings
 | summarize Level=percentile(base-dist, 50), Samples=count() by Stamp=bin(observed_at, 1m)
 | where Samples >= 3
 | sort by Stamp asc
-| extend Consecutive=Stamp-prev(Stamp, 2)==2m, FloorMm=min_of(Level,prev(Level),prev(Level,2)), CeilingMm=max_of(Level,prev(Level),prev(Level,2))
-| scan declare (PeakMm:long=0) with (
-    step track: true => PeakMm=iff(Consecutive, max_of(track.PeakMm,FloorMm), long(0));
+| extend ResetSegment=isnull(prev(Stamp)) or Stamp-prev(Stamp)!=1m or abs(Level-prev(Level))>=8
+| extend Segment=row_cumsum(toint(ResetSegment))
+| extend Stable=Segment==prev(Segment,2), FloorMm=min_of(Level,prev(Level),prev(Level,2)), CeilingMm=max_of(Level,prev(Level),prev(Level,2))
+| where Stable and CeilingMm-FloorMm <= 3
+| scan declare (LastSegment:long=-1, LowMm:long=0, PeakMm:long=0, Notify:bool=false) with (
+    step track: true =>
+        LastSegment=Segment,
+        LowMm=iff(Segment!=track.LastSegment or track.Notify, CeilingMm, min_of(track.LowMm,CeilingMm)),
+        PeakMm=case(Segment!=track.LastSegment or track.Notify, long(0),
+                    FloorMm>=5 and FloorMm-track.LowMm>=3, max_of(track.PeakMm,FloorMm), track.PeakMm),
+        Notify=Segment==track.LastSegment and not(track.Notify) and track.PeakMm>=5 and CeilingMm<=track.PeakMm-3;
 )
-| where Consecutive and PeakMm >= 5 and CeilingMm <= PeakMm-3
-| top 1 by Stamp asc
+| where Notify
 | project ConfirmedAt=Stamp+1m, PeakMm, HeightMm=Level
 | where ConfirmedAt > cutoff-5m and ConfirmedAt <= cutoff

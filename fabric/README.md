@@ -80,6 +80,8 @@ Check the workspace for the new item before retrying a pending request. The sour
 2. Set an Activator alert when the query returns a row. Use a five-minute frequency to match the query window.
 3. Select Teams, enter your own recipient in Fabric, and set the message to `SourdoughJoe is ready for action!`. Start the rule.
 
-The experimental rule uses one-minute medians of `base - dist` with at least three distinct verified readings per minute. It tracks the highest level held for three consecutive minutes, at least 5 mm above baseline. Three consecutive minute medians at least 3 mm below that high confirm a fall. A missing minute resets peak tracking. The latest reading must be no more than 90 seconds old.
+The experimental rule uses one-minute medians of `base - dist` with at least three distinct verified readings per minute. A missing minute or a change of 8 mm or more between minute medians resets tracking. The detector resumes after three consecutive medians span no more than 3 mm. These checks reduce false alerts from moving the jar but can miss a rapid fall.
 
-Only the first confirmation in a sensor session qualifies, in one five-minute window with a 30-second delay. Missed polls can miss alerts. A device restart can start a new session without a feeding. Check the thresholds against your jar. The rule does not change the raw dashboard trends.
+The detector tracks a sustained high only after a rise of at least 3 mm from a stable low and at least 5 mm above calibration. It uses the lowest of three stable minute medians for the high and the highest for the low. Three stable minute medians at least 3 mm below the high confirm a fall. The detector then requires a new sustained rise before another alert. A restart is not a feeding.
+
+The latest reading must be no more than 90 seconds old. Each confirmation qualifies in one five-minute window with a 30-second delay. Missed polls can miss alerts. Check the thresholds against your jar. The rule does not change the raw dashboard trends.
